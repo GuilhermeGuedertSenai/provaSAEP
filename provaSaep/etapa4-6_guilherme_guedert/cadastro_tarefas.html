@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Tarefas</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="menu-principal">
+        <h1>Gerenciamento de Tarefas</h1>
+        <nav>
+            <a href="cadastro_usuarios.html">Cadastro de Usuários</a>
+            <a href="cadastro_tarefas.html" class="active">Cadastro de Tarefas</a>
+            <a href="gerenciamento_tarefas.html">Gerenciar Tarefas</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Tela de Cadastro de Tarefas</h2>
+        <form id="formCadastroTarefa" onsubmit="return validarCadastroTarefa()">
+            
+            <div class="form-group">
+                <label for="descricao">Descrição:</label>
+                <textarea id="descricao" name="descricao" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="setor">Setor:</label>
+                <input type="text" id="setor" name="setor" required>
+            </div>
+            <div class="form-group">
+                <label for="usuario">Usuário:</label>
+                <select id="usuario" name="usuario" required>
+                    <option value="" disabled selected>Selecione um Usuário</option>
+                    <option value="1">João Silva</option>
+                    <option value="2">Maria Souza</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="prioridade">Prioridade:</label>
+                <select id="prioridade" name="prioridade" required>
+                    <option value="" disabled selected>Selecione a Prioridade</option>
+                    <option value="alta">Alta</option>
+                    <option value="media">Média</option>
+                    <option value="baixa">Baixa</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-cadastrar">Cadastrar</button>
+            <p id="feedbackTarefa" class="feedback-message"></p>
+        </form>
+    </main>
+
+    <script src="scriptCadastroTarefa.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Tarefas</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <header class="menu-principal">
+        <h1>Gerenciamento de Tarefas</h1>
+        <nav>
+            <a href="cadastro_usuarios.html">Cadastro de Usuários</a>
+            <a href="cadastro_tarefas.html">Cadastro de Tarefas</a>
+            <a href="gerenciamento_tarefas.html" class="active">Gerenciar Tarefas</a>
+        </nav>
+    </header>
+
+    <main class="kanban-board">
+        
+        <section class="kanban-column" id="a-fazer">
+            <h3>A Fazer</h3>
+            
+            <div class="task-card">
+                <h4>Revisar documentação da API de autenticação.</h4>
+                <p><strong>Setor:</strong> Desenvolvimento</p>
+                <p><strong>Prioridade:</strong> Média</p>
+                <p><strong>Vinculado a:</strong> João Silva</p>
+                
+                <div class="card-actions">
+                    <button class="btn-edit" onclick="redirecionarParaEdicao(1)">Editar</button>
+                    <button class="btn-delete" onclick="excluirTarefa(1)">Excluir</button>
+                    
+                    <div class="status-change">
+                        <select id="select-status-1">
+                            <option value="fazendo">Fazendo</option>
+                            <option value="pronto">Pronto</option>
+                        </select>
+                        <button class="btn-status" onclick="alterarStatus(1, document.getElementById('select-status-1').value)">Mover</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Criar os textos de ajuda para a tela de gerenciamento.</h4>
+                <p><strong>Setor:</strong> Conteúdo</p>
+                <p><strong>Prioridade:</strong> Baixa</p>
+                <p><strong>Vinculado a:</strong> Maria Souza</p>
+                
+                <div class="card-actions">
+                    <button class="btn-edit" onclick="redirecionarParaEdicao(3)">Editar</button>
+                    <button class="btn-delete" onclick="excluirTarefa(3)">Excluir</button>
+                    
+                    <div class="status-change">
+                        <select id="select-status-3">
+                            <option value="fazendo">Fazendo</option>
+                            <option value="pronto">Pronto</option>
+                        </select>
+                        <button class="btn-status" onclick="alterarStatus(3, document.getElementById('select-status-3').value)">Mover</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="kanban-column" id="fazendo">
+            <h3>Fazendo</h3>
+            
+            <div class="task-card">
+                <h4>Implementar o layout da tela de cadastro de tarefas.</h4>
+                <p><strong>Setor:</strong> Desenvolvimento</p>
+                <p><strong>Prioridade:</strong> Alta</p>
+                <p><strong>Vinculado a:</strong> João Silva</p>
+                
+                <div class="card-actions">
+                    <button class="btn-edit" onclick="redirecionarParaEdicao(2)">Editar</button>
+                    <button class="btn-delete" onclick="excluirTarefa(2)">Excluir</button>
+                    
+                    <div class="status-change">
+                        <select id="select-status-2">
+                            <option value="a fazer">A Fazer</option>
+                            <option value="pronto">Pronto</option>
+                        </select>
+                        <button class="btn-status" onclick="alterarStatus(2, document.getElementById('select-status-2').value)">Mover</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="kanban-column" id="pronto">
+            <h3>Pronto</h3>
+            
+            <div class="task-card">
+                <h4>Testar a funcionalidade de exclusão de usuários.</h4>
+                <p><strong>Setor:</strong> Testes</p>
+                <p><strong>Prioridade:</strong> Alta</p>
+                <p><strong>Vinculado a:</strong> Maria Souza</p>
+                
+                <div class="card-actions">
+                    <button class="btn-edit" onclick="redirecionarParaEdicao(4)">Editar</button>
+                    <button class="btn-delete" onclick="excluirTarefa(4)">Excluir</button>
+                    
+                    <div class="status-change">
+                        <select id="select-status-4">
+                            <option value="a fazer">A Fazer</option>
+                            <option value="fazendo">Fazendo</option>
+                        </select>
+                        <button class="btn-status" onclick="alterarStatus(4, document.getElementById('select-status-4').value)">Mover</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="scriptGerenciamentoTarefas.js"></script> 
+</body>
+</html>
